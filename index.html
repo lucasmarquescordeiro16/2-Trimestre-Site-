@@ -3,9 +3,447 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conectado & Seguro | Portal de Segurança Digital</title>
+    <title>Colégio Estadual Visconde de Guarapuava | Segurança Digital</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 35%, #311042 70%, #0f172a 100%);
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --glass-blur: blur(16px);
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --font-base: 16px;
+        }
+
+        body.dark-mode {
+            --bg-gradient: linear-gradient(135deg, #030712 0%, #0b0f19 50%, #030712 100%);
+            --glass-bg: rgba(0, 0, 0, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body.high-contrast {
+            background: #000000 !important;
+            --glass-bg: rgba(20, 20, 20, 0.95);
+            --glass-border: #ffff00;
+            --text-main: #ffff00;
+            --text-sub: #ffffff;
+            --accent: #ffff00;
+            --accent-glow: transparent;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-size: var(--font-base);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+        }
+
+        .accessibility-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 12px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            border-radius: 0;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .accessibility-bar button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            backdrop-filter: var(--glass-blur);
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .accessibility-bar button:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 4%;
+            margin: 15px 5%;
+            position: sticky;
+            top: 60px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .navbar nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .navbar a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .section-container {
+            padding: 30px 5%;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 20px 5% 40px 5%;
+            padding: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .school-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--text-sub));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-msg {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
+            color: #fff;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
+        }
+
+        section h2 i {
+            color: var(--accent);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .icon-card {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        .scenario-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .btn-scenario {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            backdrop-filter: var(--glass-blur);
+            transition: all 0.3s ease;
+        }
+
+        .btn-scenario:hover, .btn-scenario.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .scenario-box {
+            padding: 30px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .motivational-quote {
+            font-style: italic;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-sub);
+            font-size: 1.05rem;
+        }
+
+        .escuta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 30px;
+        }
+
+        .glass-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            resize: vertical;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .glass-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-notice {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .glass-response {
+            padding: 25px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .orientations {
+            padding: 30px;
+        }
+
+        .orientations ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .orientations li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-sub);
+        }
+
+        .orientations li i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .references-list {
+            padding: 30px;
+        }
+
+        .references-list ul {
+            list-style: none;
+        }
+
+        .references-list li {
+            margin-bottom: 20px;
+            color: var(--text-sub);
+        }
+
+        .references-list a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin: 40px 5% 20px 5%;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        #btn-back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: transform 0.3s ease;
+        }
+
+        #btn-back-to-top:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                padding: 30px;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .navbar nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -18,13 +456,14 @@
 
     <header class="navbar glass">
         <div class="logo">
-            <i class="fa-solid fa-shield-halved"></i> <span>EscudoDigital</span>
+            <i class="fa-solid fa-shield-halved"></i> 
+            <span>CEVG Seguro</span>
         </div>
         <nav>
             <ul>
                 <li><a href="#home">Início</a></li>
-                <li><a href="#dicas">Segurança & Cards</a></li>
-                <li><a href="#interativo">Simulador de Riscos</a></li>
+                <li><a href="#dicas">Segurança</a></li>
+                <li><a href="#interativo">Simulador</a></li>
                 <li><a href="#escuta">Portal de Escuta</a></li>
                 <li><a href="#referencias">Referências</a></li>
             </ul>
@@ -32,14 +471,15 @@
     </header>
 
     <main>
-        <section id="home" class="hero glass-card">
+        <section id="home" class="hero glass">
             <div class="hero-content">
-                <h1>Navegue com Respeito e Segurança</h1>
-                <p class="welcome-msg">Seja bem-vindo(a) ao <strong>EscudoDigital</strong>! Este portal foi criado para conscientizar sobre o Cyberbullying, ensinar práticas de proteção online e oferecer um ambiente de acolhimento seguro. Você não está sozinho(a)!</p>
-                <a href="#escuta" class="btn-primary">Precisa conversar? Clique aqui</a>
+                <span class="school-badge">COLÉGIO ESTADUAL VISCONDE DE GUARAPUAVA</span>
+                <h1>Conscientização e Segurança Digital</h1>
+                <p class="welcome-msg">Seja bem-vindo(a) ao nosso portal escolar. Este espaço foi desenvolvido para a comunidade do Colégio Estadual Visconde de Guarapuava com o objetivo de combater o Cyberbullying, ensinar a proteção de dados e oferecer apoio e acolhimento aos estudantes.</p>
+                <a href="#escuta" class="btn-primary"><i class="fa-solid fa-heart"></i> Portal de Escuta</a>
             </div>
             <div class="hero-img">
-                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Segurança Digital e Conexão Humana">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Segurança Digital na Escola">
             </div>
         </section>
 
@@ -49,97 +489,101 @@
                 <div class="card glass">
                     <i class="fa-solid fa-ban icon-card"></i>
                     <h3>O que é Cyberbullying?</h3>
-                    <p>É a prática da violência psicológica na internet através de ofensas, espalhamento de boatos e humilhação sistemática.</p>
+                    <p>Violência psicológica praticada na internet através de ofensas, exposição não autorizada e humilhação sistemática em redes ou grupos.</p>
                 </div>
 
                 <div class="card glass">
                     <i class="fa-solid fa-lock icon-card"></i>
-                    <h3>Privacidade de Dados</h3>
-                    <p>Nunca compartilhe senhas, dados pessoais ou localização em tempo real com desconhecidos ou em redes públicas.</p>
+                    <h3>Privacidade</h3>
+                    <p>Proteja suas senhas, nunca compartilhe acessos a redes sociais e evite expor sua localização em tempo real.</p>
                 </div>
 
                 <div class="card glass">
                     <i class="fa-solid fa-camera-retro icon-card"></i>
-                    <h3>Guarde as Evidências</h3>
-                    <p>Caso sofrer um ataque, tire prints da tela contendo datas e links antes de bloquear o agressor.</p>
+                    <h3>Registre Evidências</h3>
+                    <p>Em casos de ataques online, faça prints da tela mantendo datas, horários e links visíveis antes de bloquear o perfil agressor.</p>
                 </div>
 
                 <div class="card glass">
                     <i class="fa-solid fa-heart-circle-check icon-card"></i>
-                    <h3>Empatia na Rede</h3>
-                    <p>Pense antes de comentar. Se você não diria algo pessoalmente, não escreva na internet.</p>
+                    <h3>Respeito na Rede</h3>
+                    <p>Reflita antes de comentar ou compartilhar conteúdos. Trate seus colegas no ambiente virtual com a mesma empatia do presencial.</p>
                 </div>
             </div>
         </section>
 
-        <section id="interativo" class="section-container glass-card">
-            <h2><i class="fa-solid fa-route"></i> Laboratório de Decisões Online</h2>
-            <p>Escolha um cenário e veja o que fazer em cada situação real da internet:</p>
-            
-            <div class="scenario-controls">
-                <button class="btn-scenario" onclick="showScenario(1)">Caso 1: Recebi ofensas em um jogo</button>
-                <button class="btn-scenario" onclick="showScenario(2)">Caso 2: Vazamento de foto de um colega</button>
-                <button class="btn-scenario" onclick="showScenario(3)">Caso 3: Perfil falso me mandando mensagens</button>
-            </div>
+        <section id="interativo" class="section-container">
+            <div class="glass" style="padding: 30px;">
+                <h2><i class="fa-solid fa-route"></i> Laboratório de Decisões Online</h2>
+                <p style="margin-bottom: 20px; color: var(--text-sub);">Selecione um cenário para entender como agir corretamente:</p>
+                
+                <div class="scenario-controls">
+                    <button class="btn-scenario" onclick="showScenario(1, this)">Caso 1: Ofensas em Jogos / Grupos</button>
+                    <button class="btn-scenario" onclick="showScenario(2, this)">Caso 2: Imagem de Colega Exposta</button>
+                    <button class="btn-scenario" onclick="showScenario(3, this)">Caso 3: Perfil Falso / Perseguição</button>
+                </div>
 
-            <div id="scenario-display" class="scenario-box glass">
-                <p><em>Clique em um dos botões acima para simular o cenário e aprender como agir corretamente.</em></p>
+                <div id="scenario-display" class="scenario-box glass">
+                    <p><em>Clique em um dos cenários acima para visualizar as orientações de conduta.</em></p>
+                </div>
             </div>
         </section>
 
-        <section id="escuta" class="section-container glass-card">
-            <h2><i class="fa-solid fa-hand-holding-heart"></i> Portal de Escuta</h2>
-            
-            <blockquote class="motivational-quote glass">
-                "Nenhum ato de gentileza, por menor que seja, é desperdiçado. Se o mundo digital parecer pesado, peça ajuda."
-            </blockquote>
+        <section id="escuta" class="section-container">
+            <div class="glass" style="padding: 30px;">
+                <h2><i class="fa-solid fa-hand-holding-heart"></i> Portal de Escuta</h2>
+                
+                <div class="motivational-quote glass">
+                    "Você não precisa carregar tudo sozinho. No Colégio Visconde de Guarapuava, existem pessoas prontas para ouvir e ajudar você."
+                </div>
 
-            <div class="escuta-grid">
-                <form id="listening-form" class="glass-form">
-                    <h3>Espaço de Desabafo (Simulado)</h3>
-                    <p class="form-notice"><i class="fa-solid fa-shield-cat"></i> Este formulário é apenas para alívio emocional. Nenhuma informação é enviada ou salva.</p>
-                    
-                    <label for="feelings">Como você está se sentindo hoje?</label>
-                    <textarea id="feelings" rows="5" placeholder="Escreva seu desabafo ou pensamento aqui..." required></textarea>
-                    
-                    <button type="submit" class="btn-primary">Enviar Desabafo</button>
-                </form>
+                <div class="escuta-grid">
+                    <form id="listening-form" class="glass-form glass">
+                        <h3>Espaço de Desabafo</h3>
+                        <p class="form-notice"><i class="fa-solid fa-shield-cat"></i> Este formulário é uma simulação para alívio emocional. Nenhum dado é salvo.</p>
+                        
+                        <label for="feelings" style="font-size: 0.95rem;">Escreva o que está sentindo:</label>
+                        <textarea id="feelings" rows="5" placeholder="Sinta-se à vontade para escrever aqui..." required></textarea>
+                        
+                        <button type="submit" class="btn-primary">Enviar Desabafo</button>
+                    </form>
 
-                <div id="response-box" class="glass-response hidden">
+                    <div class="orientations glass">
+                        <h3><i class="fa-solid fa-users-rays"></i> Onde Buscar Ajuda no CEVG</h3>
+                        <p style="color: var(--text-sub); margin-bottom: 15px;">Se você estiver enfrentando problemas digitais ou pessoais, procure:</p>
+                        <ul>
+                            <li><i class="fa-solid fa-chalkboard-user"></i> Professores de sua confiança;</li>
+                            <li><i class="fa-solid fa-graduation-cap"></i> Equipe Pedagógica do colégio;</li>
+                            <li><i class="fa-solid fa-school"></i> Direção Escolar;</li>
+                            <li><i class="fa-solid fa-house-user"></i> Pais ou responsáveis legais;</li>
+                            <li><i class="fa-solid fa-phone"></i> <strong>SaferNet Brasil:</strong> Plataforma de denúncias;</li>
+                            <li><i class="fa-solid fa-life-ring"></i> <strong>CVV (188):</strong> Apoio emocional gratuito.</li>
+                        </ul>
                     </div>
-
-                <div class="orientations glass">
-                    <h3><i class="fa-solid fa-users-rays"></i> Onde buscar ajuda real?</h3>
-                    <p>Se estiver passando por dificuldades, procure o apoio de adultos de confiança:</p>
-                    <ul>
-                        <li><i class="fa-solid fa-chalkboard-user"></i> Professores ou Pedagogos da escola;</li>
-                        <li><i class="fa-solid fa-school"></i> Direção Escolar;</li>
-                        <li><i class="fa-solid fa-house-user"></i> Pais, responsáveis ou familiares;</li>
-                        <li><i class="fa-solid fa-phone"></i> <strong>SaferNet Brasil:</strong> denuncie violações de direitos humanos na rede;</li>
-                        <li><i class="fa-solid fa-life-ring"></i> <strong>CVV (181):</strong> apoio emocional gratuito e confidencial.</li>
-                    </ul>
                 </div>
+
+                <div id="response-box" class="glass-response hidden"></div>
             </div>
         </section>
 
         <section id="referencias" class="section-container">
-            <h2><i class="fa-solid fa-book-bookmark"></i> Referências e Fontes Confiáveis</h2>
+            <h2><i class="fa-solid fa-book-bookmark"></i> Referências Confiáveis</h2>
             <div class="references-list glass">
                 <ul>
                     <li>
                         <a href="https://new.safernet.org.br/" target="_blank" rel="noopener">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> SaferNet Brasil
-                        </a> - Associação civil de direito privado focada na promoção dos Direitos Humanos na Internet.
+                        </a> — Instituição referência na prevenção e combate a crimes e violações de direitos humanos na internet.
                     </li>
                     <li>
                         <a href="https://www.gov.br/mdh/pt-br" target="_blank" rel="noopener">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério dos Direitos Humanos e da Cidadania (Gov.br)
-                        </a> - Diretrizes nacionais e canais de denúncia (Disque 100).
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério dos Direitos Humanos e da Cidadania
+                        </a> — Diretrizes nacionais de proteção e canal Disque 100.
                     </li>
                     <li>
                         <a href="https://www.unicef.org/brazil/cyberbullying-o-que-eh-e-como-parar" target="_blank" rel="noopener">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> UNICEF Brasil
-                        </a> - Guia completo de prevenção ao Cyberbullying para adolescentes.
+                        </a> — Guia educacional sobre cibersegurança e enfrentamento ao bullying digital.
                     </li>
                 </ul>
             </div>
@@ -147,11 +591,110 @@
     </main>
 
     <footer class="glass">
-        <p>&copy; Projeto Educativo sobre Segurança Digital. Desenvolvido para fins de conscientização.</p>
+        <p>&copy; Colégio Estadual Visconde de Guarapuava — Projeto Educativo de Segurança Digital e Prevenção ao Cyberbullying.</p>
     </footer>
 
     <button id="btn-back-to-top" title="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
 
-    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const listeningForm = document.getElementById("listening-form");
+            const responseBox = document.getElementById("response-box");
+
+            if(listeningForm) {
+                listeningForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    document.getElementById("feelings").value = "";
+
+                    responseBox.innerHTML = `
+                        <h3 style="color: #4ade80; margin-bottom: 10px;"><i class="fa-solid fa-circle-check"></i> Mensagem Recebida</h3>
+                        <p style="color: var(--text-main); margin-bottom: 8px;">Seu desabafo foi processado pela simulação. Lembra-se: nenhuma informação foi salva ou enviada para servidores.</p>
+                        <p style="color: var(--text-sub);"><strong>Recomendação:</strong> Procure a equipe pedagógica do Colégio Estadual Visconde de Guarapuava ou um adulto de confiança para conversar pessoalmente. Você tem suporte!</p>
+                    `;
+                    
+                    responseBox.classList.remove("hidden");
+                });
+            }
+
+            const btnTop = document.getElementById("btn-back-to-top");
+            window.onscroll = () => {
+                if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                    btnTop.style.display = "block";
+                } else {
+                    btnTop.style.display = "none";
+                }
+            };
+
+            btnTop.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            let currentFontSize = 16;
+            const fontIncreaseBtn = document.getElementById("btn-font-increase");
+            const fontDecreaseBtn = document.getElementById("btn-font-decrease");
+
+            fontIncreaseBtn.addEventListener("click", () => {
+                if(currentFontSize < 22) {
+                    currentFontSize += 2;
+                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
+                }
+            });
+
+            fontDecreaseBtn.addEventListener("click", () => {
+                if(currentFontSize > 12) {
+                    currentFontSize -= 2;
+                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
+                }
+            });
+
+            const btnTheme = document.getElementById("btn-theme");
+            const btnContrast = document.getElementById("btn-contrast");
+
+            btnTheme.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                document.body.classList.remove("high-contrast");
+            });
+
+            btnContrast.addEventListener("click", () => {
+                document.body.classList.toggle("high-contrast");
+                document.body.classList.remove("dark-mode");
+            });
+        });
+
+        function showScenario(id, element) {
+            const display = document.getElementById("scenario-display");
+            const buttons = document.querySelectorAll(".btn-scenario");
+            
+            buttons.forEach(btn => btn.classList.remove("active"));
+            if(element) element.classList.add("active");
+
+            let content = "";
+
+            switch(id) {
+                case 1:
+                    content = `
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Cenário: Ofensas em Jogos ou Grupos de Mensagem</h4>
+                        <p><strong>Conduta Indicada:</strong> Não responda com agressividade. Utilize os recursos de bloqueio e denúncia da plataforma. Guarde capturas de tela das mensagens com data e hora. Em seguida, informe a equipe pedagógica do colégio ou seus responsáveis.</p>
+                    `;
+                    break;
+                case 2:
+                    content = `
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Cenário: Exposição Não Autorizada de Foto/Vídeo</h4>
+                        <p><strong>Conduta Indicada:</strong> Não repasse ou compartilhe a imagem. Ao replicar, a violência se amplia. Denuncie a publicação na própria rede social e avise imediatamente a direção ou pedagogia do colégio para que medidas de proteção à vítima sejam tomadas.</p>
+                    `;
+                    break;
+                case 3:
+                    content = `
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Cenário: Perfil Falso ou Perseguição Sistemática</h4>
+                        <p><strong>Conduta Indicada:</strong> Não interaja com a conta. Mantenha suas redes sociais configuradas no modo privado. Documente todos os links e interações. Procure ajuda adulta imediatamente para avaliar o registro de um boletim de ocorrência.</p>
+                    `;
+                    break;
+                default:
+                    content = "<p>Selecione um cenário acima.</p>";
+            }
+
+            display.innerHTML = content;
+        }
+    </script>
 </body>
 </html>
