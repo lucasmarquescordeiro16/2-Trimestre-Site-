@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CEVG Digital | Conscientização e Segurança</title>
+    <title>CEVG | Hub de Segurança Digital e Acolhimento</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -30,6 +30,7 @@
 
         body.high-contrast {
             background: #000000 !important;
+            --bg-dark: #000000;
             --glass-card: #000000;
             --glass-border: #ffff00;
             --text-main: #ffff00;
@@ -125,7 +126,7 @@
             top: 0;
             z-index: 1002;
             background: rgba(7, 9, 19, 0.85);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--glass-border);
         }
 
@@ -284,6 +285,7 @@
             border-radius: 24px;
             border: 1px solid var(--glass-border);
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             animation: floatImage 6s infinite ease-in-out;
         }
 
@@ -312,6 +314,7 @@
         .btn-glow:hover {
             transform: translateY(-4px) scale(1.02);
             box-shadow: 0 0 50px rgba(56, 189, 248, 0.6);
+            background: linear-gradient(135deg, #7dd3fc 0%, #0369a1 100%);
         }
 
         .section-title {
@@ -322,6 +325,7 @@
             align-items: center;
             gap: 16px;
             letter-spacing: -0.5px;
+            color: var(--text-main);
         }
 
         .section-title i {
@@ -368,6 +372,7 @@
         .card:hover .icon-box {
             background: var(--accent-cyan);
             transform: rotate(-8deg) scale(1.1);
+            box-shadow: 0 0 20px var(--accent-cyan);
         }
 
         .card:hover .icon-box i {
@@ -406,6 +411,7 @@
             justify-content: space-between;
             cursor: pointer;
             user-select: none;
+            color: var(--text-main);
         }
 
         .toggle-item:hover {
@@ -513,18 +519,7 @@
             padding: 35px;
             border-left: 5px solid var(--accent-cyan);
             animation: fadeIn 0.5s ease-out;
-        }
-
-        .scenario-box h4 {
-            font-size: 1.4rem;
-            color: var(--accent-cyan);
-            margin-bottom: 15px;
-        }
-
-        .scenario-box p {
-            color: var(--text-sub);
-            line-height: 1.8;
-            font-size: 1rem;
+            color: var(--text-main);
         }
 
         @keyframes fadeIn {
@@ -610,21 +605,7 @@
             border-radius: 20px;
             margin-top: 25px;
             animation: fadeIn 0.5s ease-out;
-        }
-
-        .response-alert h3 {
-            color: #4ade80;
-            margin-bottom: 12px;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .response-alert p {
             color: var(--text-main);
-            margin-bottom: 8px;
-            line-height: 1.6;
         }
 
         .references-container {
@@ -722,7 +703,7 @@
     </div>
 
     <div class="accessibility-bar">
-        <button id="btn-theme"><i class="fa-solid fa-moon"></i> Tema Escuro</button>
+        <button id="btn-theme"><i class="fa-solid fa-moon"></i> Tema</button>
         <button id="btn-contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
         <button id="btn-font-increase"><i class="fa-solid fa-font"></i> A+</button>
         <button id="btn-font-decrease"><i class="fa-solid fa-font"></i> A-</button>
@@ -827,7 +808,7 @@
                     <button class="tab-btn" onclick="showScenario(3, this)">Perfil Falso / Fake</button>
                 </div>
                 <div id="scenario-display" class="scenario-box">
-                    <h4>Cenário: Ofensas em Jogos Online</h4>
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">Cenário: Ofensas em Jogos Online</h4>
                     <p><strong>O que fazer:</strong> Não responda no mesmo tom. Utilize as ferramentas do próprio jogo para mutar e denunciar o usuário. Caso as ofensas persistam, tire um print screen como evidência.</p>
                 </div>
             </div>
@@ -895,7 +876,6 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            
             const listeningForm = document.getElementById("listening-form");
             const responseBox = document.getElementById("response-box");
 
@@ -903,105 +883,123 @@
                 listeningForm.addEventListener("submit", (e) => {
                     e.preventDefault();
                     
-                    document.getElementById("feelings").value = "";
+                    const feelingsInput = document.getElementById("feelings");
+                    if(feelingsInput) feelingsInput.value = "";
 
-                    responseBox.innerHTML = `
-                        <h3><i class="fa-solid fa-heart"></i> Ouvimos você!</h3>
-                        <p>Obrigado por compartilhar seu desabafo. Guardar os sentimentos só para você pode ser pesado demais. Lembre-se de que nada do que escreveu foi armazenado.</p>
-                        <p><strong>Próximo passo:</strong> Escolha uma pessoa de confiança (um professor, familiar ou amigo) e converse abertamente sobre isso. Você não está sozinho(a)!</p>
-                    `;
-                    
-                    responseBox.classList.remove("hidden");
+                    if(responseBox) {
+                        responseBox.innerHTML = `
+                            <h3 style="color: #22c55e; margin-bottom: 10px;"><i class="fa-solid fa-heart"></i> Ouvimos você!</h3>
+                            <p style="color: var(--text-main); margin-bottom: 8px;">Obrigado por compartilhar seu desabafo. Guardar os sentimentos só para você pode ser pesado demais. Lembre-se de que nada do que escreveu foi armazenado.</p>
+                            <p style="color: var(--text-sub);"><strong>Próximo passo:</strong> Escolha uma pessoa de confiança (um professor, familiar ou amigo) e converse abertamente sobre isso. Você não está sozinho(a)!</p>
+                        `;
+                        responseBox.classList.remove("hidden");
+                    }
                 });
             }
 
             const btnTop = document.getElementById("btn-back-to-top");
+            if(btnTop) {
+                window.addEventListener("scroll", () => {
+                    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                        btnTop.style.display = "block";
+                    } else {
+                        btnTop.style.display = "none";
+                    }
+                });
 
-            window.addEventListener("scroll", () => {
-                if (window.scrollY > 300) {
-                    btnTop.style.display = "block";
-                } else {
-                    btnTop.style.display = "none";
-                }
-            });
-
-            btnTop.addEventListener("click", () => {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            });
+                btnTop.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
 
             let currentFontSize = 16;
             const fontIncreaseBtn = document.getElementById("btn-font-increase");
             const fontDecreaseBtn = document.getElementById("btn-font-decrease");
 
-            fontIncreaseBtn.addEventListener("click", () => {
-                if(currentFontSize < 22) {
-                    currentFontSize += 2;
-                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
-                }
-            });
+            if(fontIncreaseBtn) {
+                fontIncreaseBtn.addEventListener("click", () => {
+                    if(currentFontSize < 22) {
+                        currentFontSize += 2;
+                        document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
+                    }
+                });
+            }
 
-            fontDecreaseBtn.addEventListener("click", () => {
-                if(currentFontSize > 12) {
-                    currentFontSize -= 2;
-                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
-                }
-            });
+            if(fontDecreaseBtn) {
+                fontDecreaseBtn.addEventListener("click", () => {
+                    if(currentFontSize > 12) {
+                        currentFontSize -= 2;
+                        document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
+                    }
+                });
+            }
 
             const btnTheme = document.getElementById("btn-theme");
             const btnContrast = document.getElementById("btn-contrast");
 
-            btnTheme.addEventListener("click", () => {
-                document.body.classList.toggle("dark-mode");
-                document.body.classList.remove("high-contrast");
-            });
+            if(btnTheme) {
+                btnTheme.addEventListener("click", () => {
+                    document.body.classList.toggle("dark-mode");
+                    document.body.classList.remove("high-contrast");
+                });
+            }
 
-            btnContrast.addEventListener("click", () => {
-                document.body.classList.toggle("high-contrast");
-                document.body.classList.remove("dark-mode");
-            });
+            if(btnContrast) {
+                btnContrast.addEventListener("click", () => {
+                    document.body.classList.toggle("high-contrast");
+                    document.body.classList.remove("dark-mode");
+                });
+            }
         });
 
         function toggleCheckbox(id) {
             const checkbox = document.getElementById(id);
-            checkbox.checked = !checkbox.checked;
-            updateGauge();
+            if(checkbox) {
+                checkbox.checked = !checkbox.checked;
+                updateGauge();
+            }
         }
 
         function updateGauge() {
-            const checks = [
-                document.getElementById('check1').checked,
-                document.getElementById('check2').checked,
-                document.getElementById('check3').checked,
-                document.getElementById('check4').checked
-            ];
+            const c1 = document.getElementById('check1');
+            const c2 = document.getElementById('check2');
+            const c3 = document.getElementById('check3');
+            const c4 = document.getElementById('check4');
+
+            if(!c1 || !c2 || !c3 || !c4) return;
+
+            const checks = [c1.checked, c2.checked, c3.checked, c4.checked];
             const activeCount = checks.filter(Boolean).length;
             const percentage = (activeCount / checks.length) * 100;
 
             const fill = document.getElementById('gauge-fill');
             const text = document.getElementById('gauge-text');
 
-            fill.style.width = `${percentage}%`;
+            if(fill) fill.style.width = `${percentage}%`;
 
-            if (percentage === 0) {
-                text.textContent = "0% - Altamente Exposto";
-                text.style.color = "#ef4444";
-            } else if (percentage <= 50) {
-                text.textContent = `${percentage}% - Proteção Moderada`;
-                text.style.color = "#f59e0b";
-            } else if (percentage <= 75) {
-                text.textContent = `${percentage}% - Bom Nível de Segurança`;
-                text.style.color = "#38bdf8";
-            } else {
-                text.textContent = "100% - Perfil Altamente Protegido!";
-                text.style.color = "#22c55e";
+            if(text) {
+                if (percentage === 0) {
+                    text.textContent = "0% - Altamente Exposto";
+                    text.style.color = "#ef4444";
+                } else if (percentage <= 50) {
+                    text.textContent = `${percentage}% - Proteção Moderada`;
+                    text.style.color = "#f59e0b";
+                } else if (percentage <= 75) {
+                    text.textContent = `${percentage}% - Bom Nível de Segurança`;
+                    text.style.color = "#38bdf8";
+                } else {
+                    text.textContent = "100% - Perfil Altamente Protegido!";
+                    text.style.color = "#22c55e";
+                }
             }
         }
 
         function showScenario(id, btnElement) {
             const display = document.getElementById("scenario-display");
-            
+            if(!display) return;
+
             if(btnElement) {
-                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btnElement.classList.add('active');
             }
 
@@ -1010,19 +1008,19 @@
             switch(id) {
                 case 1:
                     content = `
-                        <h4>Cenário: Ofensas em Jogos Online</h4>
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">Cenário: Ofensas em Jogos Online</h4>
                         <p><strong>O que fazer:</strong> Não responda no mesmo tom. Utilize as ferramentas do próprio jogo para mutar e denunciar o usuário. Caso as ofensas persistam, tire um print screen como evidência.</p>
                     `;
                     break;
                 case 2:
                     content = `
-                        <h4>Cenário: Fotos ou Mensagens Vazadas de Colegas</h4>
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">Cenário: Fotos ou Mensagens Vazadas de Colegas</h4>
                         <p><strong>O que fazer:</strong> Não repasse ou compartilhe o conteúdo. Ao compartilhar, você se torna cúmplice do Cyberbullying. Apague a mídia e alerte um adulto ou pedagogo na escola para ajudar a vítima.</p>
                     `;
                     break;
                 case 3:
                     content = `
-                        <h4>Cenário: Perfil Falso ou Perseguição nas Redes</h4>
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">Cenário: Perfil Falso ou Perseguição nas Redes</h4>
                         <p><strong>O que fazer:</strong> Bloqueie a conta imediatamente. Configure as opções de privacidade das suas redes sociais para permitir apenas amigos. Avise seus pais ou responsáveis sobre a situação.</p>
                     `;
                     break;
