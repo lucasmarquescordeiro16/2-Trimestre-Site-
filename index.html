@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectado & Seguro | Portal de Segurança Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar glass">
+        <button id="btn-contrast" title="Alto Contraste"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <button id="btn-font-increase" title="Aumentar Fonte"><i class="fa-solid fa-font"></i> A+</button>
+        <button id="btn-font-decrease" title="Diminuir Fonte"><i class="fa-solid fa-font"></i> A-</button>
+        <button id="btn-theme" title="Alternar Tema Escuro"><i class="fa-solid fa-moon"></i></button>
+    </div>
+
+    <header class="navbar glass">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> <span>EscudoDigital</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#dicas">Segurança & Cards</a></li>
+                <li><a href="#interativo">Simulador de Riscos</a></li>
+                <li><a href="#escuta">Portal de Escuta</a></li>
+                <li><a href="#referencias">Referências</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero glass-card">
+            <div class="hero-content">
+                <h1>Navegue com Respeito e Segurança</h1>
+                <p class="welcome-msg">Seja bem-vindo(a) ao <strong>EscudoDigital</strong>! Este portal foi criado para conscientizar sobre o Cyberbullying, ensinar práticas de proteção online e oferecer um ambiente de acolhimento seguro. Você não está sozinho(a)!</p>
+                <a href="#escuta" class="btn-primary">Precisa conversar? Clique aqui</a>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Segurança Digital e Conexão Humana">
+            </div>
+        </section>
+
+        <section id="dicas" class="section-container">
+            <h2><i class="fa-solid fa-user-shield"></i> Pilares da Proteção Digital</h2>
+            <div class="cards-grid">
+                <div class="card glass">
+                    <i class="fa-solid fa-ban icon-card"></i>
+                    <h3>O que é Cyberbullying?</h3>
+                    <p>É a prática da violência psicológica na internet através de ofensas, espalhamento de boatos e humilhação sistemática.</p>
+                </div>
+
+                <div class="card glass">
+                    <i class="fa-solid fa-lock icon-card"></i>
+                    <h3>Privacidade de Dados</h3>
+                    <p>Nunca compartilhe senhas, dados pessoais ou localização em tempo real com desconhecidos ou em redes públicas.</p>
+                </div>
+
+                <div class="card glass">
+                    <i class="fa-solid fa-camera-retro icon-card"></i>
+                    <h3>Guarde as Evidências</h3>
+                    <p>Caso sofrer um ataque, tire prints da tela contendo datas e links antes de bloquear o agressor.</p>
+                </div>
+
+                <div class="card glass">
+                    <i class="fa-solid fa-heart-circle-check icon-card"></i>
+                    <h3>Empatia na Rede</h3>
+                    <p>Pense antes de comentar. Se você não diria algo pessoalmente, não escreva na internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="interativo" class="section-container glass-card">
+            <h2><i class="fa-solid fa-route"></i> Laboratório de Decisões Online</h2>
+            <p>Escolha um cenário e veja o que fazer em cada situação real da internet:</p>
+            
+            <div class="scenario-controls">
+                <button class="btn-scenario" onclick="showScenario(1)">Caso 1: Recebi ofensas em um jogo</button>
+                <button class="btn-scenario" onclick="showScenario(2)">Caso 2: Vazamento de foto de um colega</button>
+                <button class="btn-scenario" onclick="showScenario(3)">Caso 3: Perfil falso me mandando mensagens</button>
+            </div>
+
+            <div id="scenario-display" class="scenario-box glass">
+                <p><em>Clique em um dos botões acima para simular o cenário e aprender como agir corretamente.</em></p>
+            </div>
+        </section>
+
+        <section id="escuta" class="section-container glass-card">
+            <h2><i class="fa-solid fa-hand-holding-heart"></i> Portal de Escuta</h2>
+            
+            <blockquote class="motivational-quote glass">
+                "Nenhum ato de gentileza, por menor que seja, é desperdiçado. Se o mundo digital parecer pesado, peça ajuda."
+            </blockquote>
+
+            <div class="escuta-grid">
+                <form id="listening-form" class="glass-form">
+                    <h3>Espaço de Desabafo (Simulado)</h3>
+                    <p class="form-notice"><i class="fa-solid fa-shield-cat"></i> Este formulário é apenas para alívio emocional. Nenhuma informação é enviada ou salva.</p>
+                    
+                    <label for="feelings">Como você está se sentindo hoje?</label>
+                    <textarea id="feelings" rows="5" placeholder="Escreva seu desabafo ou pensamento aqui..." required></textarea>
+                    
+                    <button type="submit" class="btn-primary">Enviar Desabafo</button>
+                </form>
+
+                <div id="response-box" class="glass-response hidden">
+                    </div>
+
+                <div class="orientations glass">
+                    <h3><i class="fa-solid fa-users-rays"></i> Onde buscar ajuda real?</h3>
+                    <p>Se estiver passando por dificuldades, procure o apoio de adultos de confiança:</p>
+                    <ul>
+                        <li><i class="fa-solid fa-chalkboard-user"></i> Professores ou Pedagogos da escola;</li>
+                        <li><i class="fa-solid fa-school"></i> Direção Escolar;</li>
+                        <li><i class="fa-solid fa-house-user"></i> Pais, responsáveis ou familiares;</li>
+                        <li><i class="fa-solid fa-phone"></i> <strong>SaferNet Brasil:</strong> denuncie violações de direitos humanos na rede;</li>
+                        <li><i class="fa-solid fa-life-ring"></i> <strong>CVV (181):</strong> apoio emocional gratuito e confidencial.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="referencias" class="section-container">
+            <h2><i class="fa-solid fa-book-bookmark"></i> Referências e Fontes Confiáveis</h2>
+            <div class="references-list glass">
+                <ul>
+                    <li>
+                        <a href="https://new.safernet.org.br/" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> SaferNet Brasil
+                        </a> - Associação civil de direito privado focada na promoção dos Direitos Humanos na Internet.
+                    </li>
+                    <li>
+                        <a href="https://www.gov.br/mdh/pt-br" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério dos Direitos Humanos e da Cidadania (Gov.br)
+                        </a> - Diretrizes nacionais e canais de denúncia (Disque 100).
+                    </li>
+                    <li>
+                        <a href="https://www.unicef.org/brazil/cyberbullying-o-que-eh-e-como-parar" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> UNICEF Brasil
+                        </a> - Guia completo de prevenção ao Cyberbullying para adolescentes.
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <p>&copy; Projeto Educativo sobre Segurança Digital. Desenvolvido para fins de conscientização.</p>
+    </footer>
+
+    <button id="btn-back-to-top" title="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
