@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CEVG | Hub de Segurança Digital e Acolhimento</title>
+    <title>CEVG Digital | Conscientização e Segurança</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-dark: #070913;
-            --glass-bg: rgba(255, 255, 255, 0.03);
             --glass-card: rgba(255, 255, 255, 0.05);
             --glass-hover: rgba(255, 255, 255, 0.09);
             --glass-border: rgba(255, 255, 255, 0.12);
@@ -23,9 +22,14 @@
             --blur: blur(24px);
         }
 
+        body.dark-mode {
+            --bg-dark: #030408;
+            --glass-card: rgba(0, 0, 0, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
         body.high-contrast {
             background: #000000 !important;
-            --glass-bg: #000000;
             --glass-card: #000000;
             --glass-border: #ffff00;
             --text-main: #ffff00;
@@ -120,7 +124,7 @@
             position: sticky;
             top: 0;
             z-index: 1002;
-            background: rgba(7, 9, 19, 0.7);
+            background: rgba(7, 9, 19, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--glass-border);
         }
@@ -164,13 +168,11 @@
             align-items: center;
             gap: 12px;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #fff, var(--accent-cyan));
-            -webkit-text-fill-color: transparent;
+            color: var(--text-main);
         }
 
         .logo i {
             color: var(--accent-cyan);
-            -webkit-text-fill-color: initial;
             animation: pulseGlow 3s infinite alternate;
         }
 
@@ -250,7 +252,6 @@
             letter-spacing: 1px;
             margin-bottom: 25px;
             text-transform: uppercase;
-            animation: fadeIn 1s ease-out;
         }
 
         .hero h1 {
@@ -259,9 +260,7 @@
             font-weight: 800;
             margin-bottom: 25px;
             letter-spacing: -1.5px;
-            background: linear-gradient(135deg, #ffffff 40%, var(--text-sub) 100%);
-            
-            -webkit-text-fill-color: transparent;
+            color: var(--text-main);
         }
 
         .welcome-msg {
@@ -285,7 +284,6 @@
             border-radius: 24px;
             border: 1px solid var(--glass-border);
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             animation: floatImage 6s infinite ease-in-out;
         }
 
@@ -314,7 +312,6 @@
         .btn-glow:hover {
             transform: translateY(-4px) scale(1.02);
             box-shadow: 0 0 50px rgba(56, 189, 248, 0.6);
-            background: linear-gradient(135deg, #7dd3fc 0%, #0369a1 100%);
         }
 
         .section-title {
@@ -344,21 +341,6 @@
             overflow: hidden;
         }
 
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-            transition: left 0.7s ease;
-        }
-
-        .card:hover::before {
-            left: 100%;
-        }
-
         .card:hover {
             transform: translateY(-10px) scale(1.01);
             border-color: var(--glass-border-active);
@@ -386,7 +368,6 @@
         .card:hover .icon-box {
             background: var(--accent-cyan);
             transform: rotate(-8deg) scale(1.1);
-            box-shadow: 0 0 20px var(--accent-cyan);
         }
 
         .card:hover .icon-box i {
@@ -397,6 +378,7 @@
             font-size: 1.35rem;
             margin-bottom: 15px;
             font-weight: 700;
+            color: var(--text-main);
         }
 
         .card p {
@@ -533,6 +515,18 @@
             animation: fadeIn 0.5s ease-out;
         }
 
+        .scenario-box h4 {
+            font-size: 1.4rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+
+        .scenario-box p {
+            color: var(--text-sub);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -545,7 +539,6 @@
             font-size: 1.15rem;
             color: var(--text-sub);
             margin-bottom: 40px;
-            position: relative;
         }
 
         .escuta-grid {
@@ -619,6 +612,21 @@
             animation: fadeIn 0.5s ease-out;
         }
 
+        .response-alert h3 {
+            color: #4ade80;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .response-alert p {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
         .references-container {
             padding: 40px;
         }
@@ -661,7 +669,7 @@
             font-size: 0.95rem;
         }
 
-        #btn-top {
+        #btn-back-to-top {
             position: fixed;
             bottom: 35px;
             right: 35px;
@@ -679,8 +687,12 @@
             font-size: 1.2rem;
         }
 
-        #btn-top:hover {
+        #btn-back-to-top:hover {
             transform: scale(1.15) translateY(-4px);
+        }
+
+        .hidden {
+            display: none !important;
         }
 
         @media (max-width: 992px) {
@@ -710,6 +722,7 @@
     </div>
 
     <div class="accessibility-bar">
+        <button id="btn-theme"><i class="fa-solid fa-moon"></i> Tema Escuro</button>
         <button id="btn-contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
         <button id="btn-font-increase"><i class="fa-solid fa-font"></i> A+</button>
         <button id="btn-font-decrease"><i class="fa-solid fa-font"></i> A-</button>
@@ -800,7 +813,7 @@
                     <div class="gauge-bar-bg">
                         <div id="gauge-fill" class="gauge-bar-fill"></div>
                     </div>
-                    <p id="gauge-text" style="font-weight: 700; font-size: 1.2rem; color: var(--accent-cyan);">0% - Altamente Exposto</p>
+                    <p id="gauge-text" style="font-weight: 700; font-size: 1.2rem; color: #ef4444;">0% - Altamente Exposto</p>
                 </div>
             </div>
         </section>
@@ -809,13 +822,13 @@
             <div class="interactive-section glass">
                 <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Simulador de Casos Reais</h2>
                 <div class="scenario-tabs">
-                    <button class="tab-btn active" onclick="loadScenario(1, this)">Ofensas em Jogos</button>
-                    <button class="tab-btn" onclick="loadScenario(2, this)">Fotos Não Autorizadas</button>
-                    <button class="tab-btn" onclick="loadScenario(3, this)">Perfil Falso / Fake</button>
+                    <button class="tab-btn active" onclick="showScenario(1, this)">Ofensas em Jogos</button>
+                    <button class="tab-btn" onclick="showScenario(2, this)">Fotos Não Autorizadas</button>
+                    <button class="tab-btn" onclick="showScenario(3, this)">Perfil Falso / Fake</button>
                 </div>
-                <div id="scenario-content" class="scenario-box">
-                    <h3 style="color: var(--accent-cyan); margin-bottom: 10px;">Ofensas em Jogos ou Grupos</h3>
-                    <p style="color: var(--text-sub); line-height: 1.8;">Bloqueie o usuário imediatamente. Não responda com novas provocações. Tire capturas de tela como prova e encaminhe a denúncia na própria plataforma e para a coordenação pedagógica da escola.</p>
+                <div id="scenario-display" class="scenario-box">
+                    <h4>Cenário: Ofensas em Jogos Online</h4>
+                    <p><strong>O que fazer:</strong> Não responda no mesmo tom. Utilize as ferramentas do próprio jogo para mutar e denunciar o usuário. Caso as ofensas persistam, tire um print screen como evidência.</p>
                 </div>
             </div>
         </section>
@@ -832,7 +845,7 @@
                     <form id="listening-form" class="form-box glass">
                         <h3>Espaço de Acolhimento</h3>
                         <p style="font-size: 0.85rem; color: var(--text-sub);"><i class="fa-solid fa-shield-halved"></i> Simulação confidencial. Nenhum dado é gravado ou transmitido.</p>
-                        <textarea id="feelings-text" rows="6" placeholder="Escreva aqui seu desabafo ou preocupação..." required></textarea>
+                        <textarea id="feelings" rows="6" placeholder="Escreva aqui seu desabafo ou preocupação..." required></textarea>
                         <button type="submit" class="btn-glow"><i class="fa-solid fa-paper-plane"></i> Enviar Desabafo</button>
                     </form>
 
@@ -878,28 +891,32 @@
         <p>&copy; Colégio Estadual Visconde de Guarapuava — Projeto Educativo de Cibersegurança.</p>
     </footer>
 
-    <button id="btn-top" title="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+    <button id="btn-back-to-top" title="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const form = document.getElementById("listening-form");
+            
+            const listeningForm = document.getElementById("listening-form");
             const responseBox = document.getElementById("response-box");
 
-            if (form) {
-                form.addEventListener("submit", (e) => {
+            if(listeningForm) {
+                listeningForm.addEventListener("submit", (e) => {
                     e.preventDefault();
-                    document.getElementById("feelings-text").value = "";
+                    
+                    document.getElementById("feelings").value = "";
 
                     responseBox.innerHTML = `
-                        <h3 style="color: #4ade80; margin-bottom: 10px;"><i class="fa-solid fa-circle-check"></i> Mensagem Acolhida</h3>
-                        <p style="color: var(--text-main); margin-bottom: 8px;">Obrigado por compartilhar. Lembre-se: este é um espaço simulado e sua mensagem não foi salva.</p>
-                        <p style="color: var(--text-sub);">Procure a equipe pedagógica ou direção do Colégio Estadual Visconde de Guarapuava para orientação e apoio real.</p>
+                        <h3><i class="fa-solid fa-heart"></i> Ouvimos você!</h3>
+                        <p>Obrigado por compartilhar seu desabafo. Guardar os sentimentos só para você pode ser pesado demais. Lembre-se de que nada do que escreveu foi armazenado.</p>
+                        <p><strong>Próximo passo:</strong> Escolha uma pessoa de confiança (um professor, familiar ou amigo) e converse abertamente sobre isso. Você não está sozinho(a)!</p>
                     `;
+                    
                     responseBox.classList.remove("hidden");
                 });
             }
 
-            const btnTop = document.getElementById("btn-top");
+            const btnTop = document.getElementById("btn-back-to-top");
+
             window.addEventListener("scroll", () => {
                 if (window.scrollY > 300) {
                     btnTop.style.display = "block";
@@ -912,23 +929,35 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
 
-            let fontSize = 16;
-            document.getElementById("btn-font-increase").addEventListener("click", () => {
-                if (fontSize < 22) {
-                    fontSize += 2;
-                    document.documentElement.style.setProperty('--font-base', `${fontSize}px`);
+            let currentFontSize = 16;
+            const fontIncreaseBtn = document.getElementById("btn-font-increase");
+            const fontDecreaseBtn = document.getElementById("btn-font-decrease");
+
+            fontIncreaseBtn.addEventListener("click", () => {
+                if(currentFontSize < 22) {
+                    currentFontSize += 2;
+                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
                 }
             });
 
-            document.getElementById("btn-font-decrease").addEventListener("click", () => {
-                if (fontSize > 12) {
-                    fontSize -= 2;
-                    document.documentElement.style.setProperty('--font-base', `${fontSize}px`);
+            fontDecreaseBtn.addEventListener("click", () => {
+                if(currentFontSize > 12) {
+                    currentFontSize -= 2;
+                    document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
                 }
             });
 
-            document.getElementById("btn-contrast").addEventListener("click", () => {
+            const btnTheme = document.getElementById("btn-theme");
+            const btnContrast = document.getElementById("btn-contrast");
+
+            btnTheme.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                document.body.classList.remove("high-contrast");
+            });
+
+            btnContrast.addEventListener("click", () => {
                 document.body.classList.toggle("high-contrast");
+                document.body.classList.remove("dark-mode");
             });
         });
 
@@ -968,28 +997,40 @@
             }
         }
 
-        function loadScenario(id, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            const content = document.getElementById('scenario-content');
-            let title = "", desc = "";
-
-            if (id === 1) {
-                title = "Ofensas em Jogos ou Grupos";
-                desc = "Bloqueie o usuário imediatamente. Não responda com novas provocações. Tire capturas de tela como prova e encaminhe a denúncia na própria plataforma e para a coordenação pedagógica da escola.";
-            } else if (id === 2) {
-                title = "Fotos Não Autorizadas";
-                desc = "Não compartilhe ou comente. Apagar a corrente evita a propagação do dano. Avise imediatamente a direção do colégio ou a equipe pedagógica para acolhimento da vítima.";
-            } else if (id === 3) {
-                title = "Perfil Falso / Fake";
-                desc = "Denuncie o perfil na plataforma por personificação. Guarde os links das interações e converse com seus pais para avaliar o registro de um boletim de ocorrência na delegacia cibernética.";
+        function showScenario(id, btnElement) {
+            const display = document.getElementById("scenario-display");
+            
+            if(btnElement) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
             }
 
-            content.innerHTML = `
-                <h3 style="color: var(--accent-cyan); margin-bottom: 10px;">${title}</h3>
-                <p style="color: var(--text-sub); line-height: 1.8;">${desc}</p>
-            `;
+            let content = "";
+
+            switch(id) {
+                case 1:
+                    content = `
+                        <h4>Cenário: Ofensas em Jogos Online</h4>
+                        <p><strong>O que fazer:</strong> Não responda no mesmo tom. Utilize as ferramentas do próprio jogo para mutar e denunciar o usuário. Caso as ofensas persistam, tire um print screen como evidência.</p>
+                    `;
+                    break;
+                case 2:
+                    content = `
+                        <h4>Cenário: Fotos ou Mensagens Vazadas de Colegas</h4>
+                        <p><strong>O que fazer:</strong> Não repasse ou compartilhe o conteúdo. Ao compartilhar, você se torna cúmplice do Cyberbullying. Apague a mídia e alerte um adulto ou pedagogo na escola para ajudar a vítima.</p>
+                    `;
+                    break;
+                case 3:
+                    content = `
+                        <h4>Cenário: Perfil Falso ou Perseguição nas Redes</h4>
+                        <p><strong>O que fazer:</strong> Bloqueie a conta imediatamente. Configure as opções de privacidade das suas redes sociais para permitir apenas amigos. Avise seus pais ou responsáveis sobre a situação.</p>
+                    `;
+                    break;
+                default:
+                    content = "<p>Selecione um cenário para aprender.</p>";
+            }
+
+            display.innerHTML = content;
         }
     </script>
 </body>
